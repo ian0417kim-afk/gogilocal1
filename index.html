@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LocalBoost × 고기편애 온보딩 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EE;
+    --warm-white: #FDFAF6;
+    --stone: #9A8E80;
+    --deep: #2C2416;
+    --bark: #5C4A2A;
+    --moss: #3D5A3E;
+    --moss-light: #E8F0E8;
+    --gold: #B8860B;
+    --gold-light: #FFF8E1;
+    --line: #E0D8CE;
+    --red-light: #FFF0F0;
+    --red: #C0392B;
+    --body-text: #3A3020;
+    --sub-text: #6A5A45;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--body-text);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    font-size: 15px;
+  }
+
+  .hero {
+    background: var(--deep);
+    color: var(--cream);
+    padding: 64px 32px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(184,134,11,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-label {
+    font-family: 'DM Serif Display', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero p {
+    font-size: 15px;
+    color: rgba(247,243,238,0.70);
+    line-height: 1.85;
+  }
+  .hero-badge {
+    display: inline-block;
+    margin-top: 28px;
+    background: rgba(184,134,11,0.15);
+    border: 1px solid rgba(184,134,11,0.40);
+    border-radius: 6px;
+    padding: 9px 20px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #E8C96A;
+    letter-spacing: 0.3px;
+  }
+
+  .no-ad-banner {
+    background: var(--moss);
+    color: var(--cream);
+    padding: 24px 32px;
+    text-align: center;
+  }
+  .no-ad-banner .banner-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .no-ad-banner .banner-sub {
+    font-size: 14px;
+    color: rgba(247,243,238,0.75);
+    line-height: 1.7;
+  }
+
+  .section {
+    padding: 50px 32px;
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .section.visible { opacity: 1; transform: translateY(0); }
+
+  .section-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--stone);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .section h2 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.38;
+  }
+  .section h2 .accent { color: var(--moss); }
+  .section > p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--body-text);
+    margin-bottom: 6px;
+  }
+
+  .alert-box {
+    background: var(--red-light);
+    border-left: 3px solid var(--red);
+    border-radius: 0 10px 10px 0;
+    padding: 20px 22px;
+    margin: 22px 0;
+  }
+  .alert-box strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #7A1A1A;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .alert-box p {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: #6A2020;
+  }
+
+  .highlight-block {
+    background: var(--warm-white);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 20px 22px;
+    margin: 16px 0;
+  }
+  .highlight-block .hb-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .highlight-block p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--body-text);
+  }
+
+  /* CHANNEL GRID */
+  .channel-grid { margin-top: 22px; display: flex; flex-direction: column; gap: 13px; }
+  .channel-card-full {
+    background: var(--warm-white);
+    border-radius: 12px;
+    padding: 22px 24px;
+    border: 1px solid var(--line);
+  }
+  .channel-card-full .ch-head {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 12px;
+  }
+  .ch-num {
+    width: 34px; height: 34px;
+    background: var(--moss);
+    color: white;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .ch-num.gold-bg { background: var(--gold); }
+  .ch-num.bark-bg { background: var(--bark); }
+  .ch-num.blue-bg { background: #3A5BD9; }
+  .ch-name {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--deep);
+  }
+  .ch-role {
+    font-size: 12.5px;
+    color: var(--stone);
+    margin-top: 2px;
+  }
+  .channel-card-full p {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--sub-text);
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .tag {
+    font-size: 12.5px; padding: 5px 12px; border-radius: 20px;
+    background: var(--moss-light); color: var(--moss); font-weight: 500;
+  }
+  .tag.gold-tag { background: var(--gold-light); color: var(--bark); }
+  .tag.blue-tag { background: #EEF4FF; color: #3A5BD9; }
+  .tag.orange-tag { background: #FFF3E8; color: #C05A10; }
+
+  /* KEYWORD */
+  .keyword-compare { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .kw-card {
+    border-radius: 12px;
+    padding: 22px 24px;
+    border: 1px solid var(--line);
+  }
+  .kw-card.bad { background: #FFF8F8; border-color: #E8C0C0; }
+  .kw-card.good { background: var(--moss-light); border-color: #B0CEB0; }
+  .kw-type {
+    font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 8px; display: block;
+  }
+  .kw-card.bad .kw-type { color: var(--red); }
+  .kw-card.good .kw-type { color: var(--moss); }
+  .kw-word {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 19px; font-weight: 700; color: var(--deep);
+    margin-bottom: 10px; display: block;
+  }
+  .kw-card p { font-size: 14.5px; line-height: 1.85; color: var(--sub-text); }
+
+  .no-ad-callout {
+    margin-top: 22px;
+    background: var(--deep);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 26px 26px;
+  }
+  .no-ad-callout .callout-label {
+    font-size: 11px; letter-spacing: 2px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 16px; display: block; font-weight: 600;
+  }
+  .compare-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+  .compare-table th {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    color: var(--stone); padding-bottom: 10px; text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .compare-table th:last-child { text-align: right; }
+  .compare-table td {
+    font-size: 14px; padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    color: rgba(247,243,238,0.80);
+    vertical-align: top; line-height: 1.6;
+  }
+  .compare-table td:last-child { text-align: right; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table .td-label { font-size: 13px; color: var(--stone); display: block; margin-bottom: 2px; }
+  .compare-table .td-val { font-size: 15px; font-weight: 600; color: var(--cream); }
+  .compare-table .td-val.bad { color: #E8A0A0; }
+  .compare-table .td-val.good { color: #A0D4A0; }
+  .callout-note {
+    font-size: 14px; line-height: 1.85; color: rgba(247,243,238,0.75);
+    padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .callout-note strong { color: var(--cream); font-weight: 600; }
+
+  /* DO LIST */
+  .do-list { list-style: none; margin-top: 14px; }
+  .do-list li {
+    display: flex; gap: 16px; padding: 18px 0;
+    border-bottom: 1px solid var(--line); align-items: flex-start;
+  }
+  .do-list li:last-child { border-bottom: none; }
+  .do-check {
+    width: 28px; height: 28px; background: var(--moss); color: white;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0; margin-top: 1px; font-weight: 600;
+  }
+  .do-check.gold-check { background: var(--gold); }
+  .do-text strong {
+    display: block; font-size: 15.5px; font-weight: 600;
+    color: var(--deep); margin-bottom: 5px;
+  }
+  .do-text span { font-size: 14px; color: var(--sub-text); line-height: 1.8; }
+  .do-text .badge-extra {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 11.5px;
+    padding: 2px 9px;
+    border-radius: 20px;
+    background: var(--gold-light);
+    color: var(--bark);
+    font-weight: 600;
+    vertical-align: middle;
+  }
+
+  /* PRICE */
+  .price-card {
+    background: var(--deep); color: var(--cream);
+    border-radius: 16px; padding: 32px 28px; margin: 22px 0;
+  }
+  .price-label-sm {
+    font-size: 12px; letter-spacing: 2px; color: var(--stone);
+    text-transform: uppercase; margin-bottom: 8px; display: block; font-weight: 500;
+  }
+  .price-main { font-family: 'DM Serif Display', serif; font-size: 42px; color: var(--gold); line-height: 1.1; }
+  .price-unit { font-size: 15px; color: var(--stone); margin-left: 5px; }
+  .price-desc { font-size: 14px; color: rgba(247,243,238,0.65); margin-top: 10px; line-height: 1.75; }
+  .price-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 22px 0; }
+  .price-compare-row {
+    display: flex; justify-content: space-between;
+    font-size: 14.5px; margin-bottom: 12px; align-items: center;
+  }
+  .price-compare-row .label { color: rgba(247,243,238,0.55); }
+  .price-compare-row .val { font-weight: 600; }
+  .price-compare-row .val.cross { text-decoration: line-through; color: #907060; }
+  .price-compare-row .val.highlight { color: var(--gold); font-size: 17px; }
+
+  /* TIMELINE */
+  .timeline { margin-top: 14px; position: relative; padding-left: 30px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 11px; top: 10px; bottom: 10px;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { position: relative; margin-bottom: 32px; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot {
+    position: absolute; left: -23px; top: 5px;
+    width: 13px; height: 13px; background: var(--moss); border-radius: 50%;
+    border: 2px solid var(--cream); box-shadow: 0 0 0 2px var(--moss);
+  }
+  .tl-period {
+    font-size: 12px; color: var(--stone); letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 5px; display: block; font-weight: 500;
+  }
+  .tl-title { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 600; margin-bottom: 6px; color: var(--deep); }
+  .tl-desc { font-size: 14.5px; color: var(--sub-text); line-height: 1.82; }
+
+  .closing {
+    background: var(--moss); color: var(--cream);
+    padding: 60px 32px; text-align: center;
+  }
+  .closing h3 {
+    font-family: 'Noto Serif KR', serif; font-size: 24px;
+    font-weight: 700; margin-bottom: 14px; line-height: 1.48;
+  }
+  .closing p { font-size: 15px; color: rgba(247,243,238,0.78); line-height: 1.85; }
+
+  .footer-note {
+    background: var(--deep); text-align: center; padding: 20px 32px;
+    font-size: 12.5px; color: rgba(247,243,238,0.30); letter-spacing: 0.5px;
+    line-height: 1.9;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-label">LocalBoost · 고기편애 온보딩 가이드</span>
+  <h1>관광객도, 도민도<br><em>찾아오는 식당</em>으로<br>만들어 드립니다</h1>
+  <p>검색으로 오는 손님, 동네에서 쌓이는 단골.<br>온라인 판매까지 — 한 번에 세팅합니다.</p>
+  <div class="hero-badge">광고비 집행 없이 운영되는 프로그램</div>
+</div>
+
+<!-- NO-AD BANNER -->
+<div class="no-ad-banner">
+  <div class="banner-title">네이버 키워드 광고비, 한 푼도 안 씁니다</div>
+  <div class="banner-sub">광고 없이 자연 노출로 상단에 올라가는 방식으로 운영합니다</div>
+</div>
+
+<!-- 1. 현재 상황 -->
+<div class="section" id="s1">
+  <span class="section-num">01 — Current Situation</span>
+  <h2>지금 어떤<br><span class="accent">상황인가요?</span></h2>
+
+  <div class="alert-box">
+    <strong>"등록은 됐는데 왜 검색하면 안 나오죠?"</strong>
+    <p>네이버 플레이스 등록은 출발선입니다. 상단에 올라오는 건 별개의 이야기입니다. 관광객은 검색으로 찾고, 도민은 당근과 입소문으로 옵니다. 두 고객을 동시에 잡으려면 채널 전략이 달라야 합니다.</p>
+  </div>
+
+  <div class="highlight-block">
+    <span class="hb-label">고기편애가 잡아야 할 두 고객</span>
+    <p>관광객은 "제주 고기 맛집" 검색으로 옵니다. 도민은 동네 당근마켓과 지인 추천으로 옵니다. 그리고 정육식당이라면 온라인으로 고기를 주문하는 손님도 있습니다. 세 방향을 모두 열어둬야 합니다.</p>
+  </div>
+</div>
+
+<!-- 2. 채널 구조 -->
+<div class="section" id="s2">
+  <span class="section-num">02 — Channel Strategy</span>
+  <h2>고기편애에 필요한<br><span class="accent">4가지 채널</span></h2>
+
+  <div class="channel-grid">
+    <div class="channel-card-full">
+      <div class="ch-head">
+        <div class="ch-num">1</div>
+        <div>
+          <div class="ch-name">네이버 플레이스</div>
+          <div class="ch-role">관광객이 검색으로 찾는 곳</div>
+        </div>
+      </div>
+      <p>제주 여행 중 "고기 맛집" 검색 시 상단에 뜨는 것이 목표입니다. 리뷰, 사진, 정보 완성도로 자연 노출 순위를 올립니다.</p>
+      <div class="tag-row">
+        <span class="tag">검색 노출</span>
+        <span class="tag">리뷰 관리</span>
+        <span class="tag">관광객 유입</span>
+      </div>
+    </div>
+
+    <div class="channel-card-full">
+      <div class="ch-head">
+        <div class="ch-num gold-bg">2</div>
+        <div>
+          <div class="ch-name">당근마켓</div>
+          <div class="ch-role">도민 단골을 만드는 곳</div>
+        </div>
+      </div>
+      <p>제주 도민은 당근을 씁니다. 동네 가게 소식, 할인 이벤트, 신메뉴 공지를 당근에 올리면 주변 주민에게 직접 노출됩니다. 반복 방문 단골을 만드는 채널입니다.</p>
+      <div class="tag-row">
+        <span class="tag orange-tag">도민 타깃</span>
+        <span class="tag orange-tag">근거리 노출</span>
+        <span class="tag orange-tag">단골 형성</span>
+      </div>
+    </div>
+
+    <div class="channel-card-full">
+      <div class="ch-head">
+        <div class="ch-num blue-bg">3</div>
+        <div>
+          <div class="ch-name">네이버 스마트스토어</div>
+          <div class="ch-role">온라인 정육 판매 채널</div>
+        </div>
+      </div>
+      <p>식당에서 직접 먹고 맛있으면 집에서도 사고 싶습니다. 스마트스토어를 열면 온라인으로 정육 판매가 가능합니다. 네이버 플레이스와 같은 생태계 안에 있어 신뢰도도 함께 올라갑니다.</p>
+      <div class="tag-row">
+        <span class="tag blue-tag">온라인 판매</span>
+        <span class="tag blue-tag">전국 배송</span>
+        <span class="tag blue-tag">네이버 연동</span>
+      </div>
+    </div>
+
+    <div class="channel-card-full">
+      <div class="ch-head">
+        <div class="ch-num bark-bg">4</div>
+        <div>
+          <div class="ch-name">인스타그램</div>
+          <div class="ch-role">보여주는 공간</div>
+        </div>
+      </div>
+      <p>고기 굽는 영상, 두툼한 단면 컷, 제주산 원육 스토리. 감성 콘텐츠로 "여기 가보고 싶다"는 반응을 만듭니다. 관광객과 도민 모두에게 노출됩니다.</p>
+      <div class="tag-row">
+        <span class="tag">감성 노출</span>
+        <span class="tag">장기 브랜딩</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. 키워드 전략 -->
+<div class="section" id="s3">
+  <span class="section-num">03 — Keyword Strategy</span>
+  <h2>광고비 없이<br><span class="accent">어떻게 상단에 올라가나요?</span></h2>
+
+  <p>키워드에는 두 종류가 있습니다. 어떤 키워드를 노리느냐에 따라 광고 필요 여부가 달라집니다.</p>
+
+  <div class="keyword-compare">
+    <div class="kw-card bad">
+      <span class="kw-type">광고 없이 힘든 키워드</span>
+      <span class="kw-word">"제주 고기 맛집"</span>
+      <p>검색량이 많은 만큼 경쟁도 극심합니다. 대형 플랫폼과 광고비로 버티는 업체들이 상단을 점령하고 있어 자연 노출로 올라가기 어렵습니다.</p>
+    </div>
+    <div class="kw-card good">
+      <span class="kw-type">광고 없이 상단 가능한 키워드</span>
+      <span class="kw-word">"제주시 정육식당 추천"</span>
+      <p>구체적인 키워드는 경쟁자가 훨씬 적습니다. 리뷰, 사진, 정보 완성도만 갖춰지면 광고 없이 충분히 상단에 올라갑니다. 이 키워드로 검색하는 사람은 이미 방문 의향이 뚜렷한 고객입니다.</p>
+    </div>
+  </div>
+
+  <div class="no-ad-callout">
+    <span class="callout-label">광고 집행 vs 로컬부스트 — 현실 비교</span>
+    <table class="compare-table">
+      <thead>
+        <tr><th>방식</th><th>비용</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="td-label">네이버 키워드 광고</span>
+            "제주 고기 맛집" 클릭 1회
+          </td>
+          <td><span class="td-val bad">1~3만원 / 클릭</span></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="td-label">키워드 광고 월 집행</span>
+            클릭 30회 기준
+          </td>
+          <td><span class="td-val bad">30~90만원 / 월</span></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="td-label">당근마켓 광고</span>
+            동네 노출 기준
+          </td>
+          <td><span class="td-val bad">15~20만원 / 월</span></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="td-label">네이버 + 당근 동시 집행 시</span>
+            월 합산 비용
+          </td>
+          <td><span class="td-val bad">45~110만원 / 월</span></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="td-label">로컬부스트 월 구독</span>
+            관리 + 콘텐츠 + 영상 전체
+          </td>
+          <td><span class="td-val good">99,000원 / 월</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout-note">
+      광고를 직접 집행하면 매달 위 금액이 고스란히 나갑니다.<br>
+      로컬부스트는 그 <strong>광고비를 쓰지 않고도</strong> 노출되는 환경을 만들어드리는 서비스입니다.<br>
+      리뷰, 사진, 콘텐츠가 <strong>쌓이는 구조</strong>라 광고를 끊어도 노출은 계속됩니다.
+    </div>
+  </div>
+</div>
+
+<!-- 4. 우리가 하는 일 -->
+<div class="section" id="s4">
+  <span class="section-num">04 — What We Do</span>
+  <h2>로컬부스트가<br><span class="accent">고기편애를 위해</span><br>하는 일</h2>
+
+  <ul class="do-list">
+    <li>
+      <div class="do-check">&#10003;</div>
+      <div class="do-text">
+        <strong>네이버 플레이스 전면 최적화</strong>
+        <span>사진 정리, 정보 완성, 소개글 개선 — 상단 노출 조건에 맞게 재정비</span>
+      </div>
+    </li>
+    <li>
+      <div class="do-check">&#10003;</div>
+      <div class="do-text">
+        <strong>리뷰 유도 전략 수립</strong>
+        <span>식사 후 자연스럽게 리뷰를 남기도록 유도하는 문구 및 방법 제공</span>
+      </div>
+    </li>
+    <li>
+      <div class="do-check">&#10003;</div>
+      <div class="do-text">
+        <strong>당근마켓 관리 <span class="badge-extra">유료 광고비 지출은 고객 부담</span></strong>
+        <span>도민 대상 소식 발행, 이벤트 공지, 신메뉴 홍보 — 동네 단골 확보</span>
+      </div>
+    </li>
+    <li>
+      <div class="do-check">&#10003;</div>
+      <div class="do-text">
+        <strong>인스타그램 관리</strong>
+        <span>고기 감성 피드 구성, 릴스 업로드, 해시태그 전략</span>
+      </div>
+    </li>
+    <li>
+      <div class="do-check">&#10003;</div>
+      <div class="do-text">
+        <strong>연 6편 식당 영상 제작</strong>
+        <span>당근마켓 + 유튜브 배포 — 지역 검색 노출 및 신뢰감 형성</span>
+      </div>
+    </li>
+    <li>
+      <div class="do-check">&#10003;</div>
+      <div class="do-text">
+        <strong>홈페이지 월 2~3회 수정 관리</strong>
+        <span>메뉴 변경, 시즌 이벤트 업데이트, 사진 교체</span>
+      </div>
+    </li>
+    <li>
+      <div class="do-check">&#10003;</div>
+      <div class="do-text">
+        <strong>홍보물 디자인 제작</strong>
+        <span>테이블 카드, 메뉴판 보조 이미지, SNS용 카드뉴스 등</span>
+      </div>
+    </li>
+    <li>
+      <div class="do-check gold-check">&#10003;</div>
+      <div class="do-text">
+        <strong>네이버 스마트스토어 개설 및 셋팅 <span class="badge-extra">비용 별도</span></strong>
+        <span>온라인 정육 판매를 위한 스토어 개설, 상품 등록, 판매 환경 구축</span>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<!-- 5. 가격 구조 -->
+<div class="section" id="s5">
+  <span class="section-num">05 — Pricing</span>
+  <h2>합리적인<br><span class="accent">비용 구조</span></h2>
+
+  <div class="price-card">
+    <span class="price-label-sm">초기 셋팅 (1회)</span>
+    <div>
+      <span class="price-main">500,000</span>
+      <span class="price-unit">원</span>
+    </div>
+    <div class="price-desc">플레이스 최적화 + 인스타그램 + 당근마켓 셋팅 전체</div>
+
+    <hr class="price-divider">
+
+    <span class="price-label-sm">월 구독</span>
+    <div>
+      <span class="price-main">99,000</span>
+      <span class="price-unit">원 / 월</span>
+    </div>
+    <div class="price-desc">홈페이지 관리 + 영상 제작 + 홍보물 + 지속 최적화<br>별도 광고비 없음</div>
+
+    <hr class="price-divider">
+
+    <div class="price-compare-row">
+      <span class="label">외부 대행사 연간 비용</span>
+      <span class="val cross">400~500만원</span>
+    </div>
+    <div class="price-compare-row">
+      <span class="label">로컬부스트 연간 총비용</span>
+      <span class="val highlight">약 169만원</span>
+    </div>
+  </div>
+</div>
+
+<!-- 6. 진행 일정 -->
+<div class="section" id="s6">
+  <span class="section-num">06 — Next Steps</span>
+  <h2>고기편애,<br><span class="accent">이렇게 시작합니다</span></h2>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <span class="tl-period">Week 1</span>
+      <div class="tl-title">플레이스 현황 진단</div>
+      <div class="tl-desc">현재 플레이스 상태를 점검하고, 부족한 항목과 개선 우선순위를 정리해 드립니다.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <span class="tl-period">Week 2</span>
+      <div class="tl-title">플레이스 최적화 + 인스타 + 당근 셋팅</div>
+      <div class="tl-desc">4개 채널을 순서대로 세팅합니다. 완료 후 각 채널 링크 공유해 드립니다.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <span class="tl-period">Month 1~</span>
+      <div class="tl-title">월 구독 관리 시작</div>
+      <div class="tl-desc">수정사항은 카톡으로 말씀만 주시면 처리합니다. 콘텐츠 업로드와 관리는 저희가 합니다.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <span class="tl-period">별도 협의</span>
+      <div class="tl-title">스마트스토어 개설</div>
+      <div class="tl-desc">온라인 정육 판매 준비가 되시면 별도 일정과 비용으로 진행합니다.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <span class="tl-period">분기별</span>
+      <div class="tl-title">노출 현황 리포트</div>
+      <div class="tl-desc">플레이스 조회수, 당근 반응, 인스타 도달수를 숫자로 투명하게 공유합니다.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <h3>고기편애가<br>검색 상단과 동네 단골,<br>두 곳 모두에 뜨도록<br>함께 합니다</h3>
+  <p>궁금한 점은 언제든지 연락 주세요.<br>어려운 말 없이 설명해 드리겠습니다.</p>
+</div>
+
+<div class="footer-note">
+  LocalBoost · 제주 소상공인 디지털 마케팅 파트너<br>
+  제주시 달마루길 18, 4-10호 &nbsp;|&nbsp; 010-8069-8849 &nbsp;|&nbsp; 사업자등록번호 721-03-03478
+</div>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
